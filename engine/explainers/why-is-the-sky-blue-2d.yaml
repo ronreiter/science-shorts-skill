@@ -1,0 +1,18 @@
+id: why-is-the-sky-blue-2d
+title: Why is the sky blue?
+description: Sunlight contains every colour. Air molecules scatter short blue waves far more than long red ones, so blue reaches you from all over the sky, and sunsets turn red when light crosses more air.
+tags: [physics, sky, rayleigh scattering, light, sunset, atmosphere, science shorts]
+voice: pocket:eve
+music: {style: ambient, bpm: 60, seed: 44}
+beats:
+  - say: Why is the sky blue, if sunlight is white?
+  - say: White light is really every color mixed together, from red to violet.
+  - say: Each color is a wave. Red waves are long. Blue waves are short.
+  - say: When sunlight enters the air, it bumps into tiny nitrogen and oxygen molecules.
+  - say: Those molecules scatter short blue waves much more than long red ones.
+  - say: About five times more. So blue light bounces all over the sky, and reaches your eyes from every direction.
+    sfx: [{name: sparkle, at: "@every"}]
+  - say: At sunset, sunlight crosses much more air to reach you.
+  - say: Most of the blue gets scattered away on the trip. The reds and oranges make it through.
+  - say: Why not violet? The sun makes less of it, and your eyes are less sensitive to it.
+  - say: A blue sky is just scattered sunlight. Follow for more.

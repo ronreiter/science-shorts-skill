@@ -1,0 +1,99 @@
+# A lesson = a list of "beats". Each beat is one narrated sentence plus the
+# things that happen on screen while it is spoken. See docs/LESSON_FORMAT.md.
+id: volume-of-a-cube
+title: How do you calculate the volume of a cube?
+description: >
+  Learn how to find the volume of a cube by filling it with little blocks!
+  Length x width x height - easy math for kids.
+tags: [math for kids, volume, cube, geometry, multiplication, shorts]
+
+voice: af_heart        # Kokoro voice (af_heart, af_bella, am_puck, bf_emma...)
+speed: 0.92            # a touch slower than normal for kids
+music: {seed: 3, bpm: 104}
+
+scene:
+  world: meadow
+  grid: [3, 3, 3]      # size (in blocks) used by glass_box / blocks / edge
+
+beats:
+  # Every video starts with the question.
+  - say: How do you calculate the volume of a cube?
+    show:
+      - hud: {text: "How do you calculate the *VOLUME* of a *CUBE*?", style: question}
+      - glass_box: {opacity: 1.0}
+      - camera: {preset: swoop}
+
+  - say: Volume is how much space is inside something.
+    caption: "*VOLUME* = space inside"
+    show:
+      - glass_box: {opacity: 0.22, at: 0.6}
+      - camera: {preset: wide}
+
+  - say: Let's fill this cube with little blocks!
+    caption: Fill it with blocks!
+    show:
+      - camera: {preset: close}
+
+  - say: The cube is three blocks long,
+    caption: "*3* blocks long"
+    show:
+      - blocks: {x: [0, 3], y: [0, 1], z: [0, 1], at: "@three"}
+      - edge: {axis: x, label: "3", at: "@long"}
+
+  - say: and three blocks wide.
+    caption: "*3* blocks wide"
+    show:
+      - blocks: {x: [0, 3], y: [1, 3], z: [0, 1], at: "@three"}
+      - edge: {axis: y, label: "3", at: "@wide"}
+
+  - say: One layer has three times three. That's nine blocks!
+    caption: "3 × 3 = *9*"
+    show:
+      - flash: {z: 0, at: "@nine"}
+      - hud: {text: "*9*", style: big, at: "@nine"}
+
+  - say: And the cube is three blocks tall!
+    caption: "*3* blocks tall"
+    show:
+      - edge: {axis: z, label: "3", at: "@tall"}
+      - camera: {preset: high}
+
+  - say: Let's stack the layers. Nine,
+    show:
+      - flash: {z: 0, at: "@nine"}
+      - hud: {text: "*9*", style: big, at: "@nine"}
+
+  - say: eighteen,
+    show:
+      - blocks: {x: [0, 3], y: [0, 3], z: [1, 2], dur: 0.5}
+      - hud: {text: "*18*", style: big, at: "@eighteen"}
+
+  - say: twenty seven!
+    pause: 0.6
+    show:
+      - blocks: {x: [0, 3], y: [0, 3], z: [2, 3], dur: 0.5}
+      - hud: {text: "*27*", style: big, at: "@twenty"}
+      - confetti: {at: "@seven"}
+      - camera: {preset: wide}
+
+  - say: So the volume is three times three times three. That's twenty seven cubic units!
+    show:
+      - clear: {what: [edges]}
+      - hud: {text: "3 × 3 × 3 = *27*", style: equation, at: "@three", beats: 2}
+      - sfx: {name: tada, at: "@twenty"}
+
+  - say: The trick? Just multiply length, times width, times height!
+    pause: 0.5
+    show:
+      - hud: {text: "*VOLUME* =\nL × W × H", style: caption, at: "@multiply"}
+      - edge: {axis: x, label: "L", at: "@length"}
+      - edge: {axis: y, label: "W", at: "@width"}
+      - edge: {axis: z, label: "H", at: "@height"}
+      - camera: {preset: orbit}
+
+  # Every video ends with the follow ask.
+  - say: Follow me for more fun math!
+    pause: 1.4
+    show:
+      - clear: {what: [hud, edges]}
+      - follow_me: {}

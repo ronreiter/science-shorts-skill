@@ -1,0 +1,28 @@
+[project]
+name = "funmathics"
+version = "0.1.0"
+description = "FunMathics: write, render and auto-publish narrated 3D math Shorts (YouTube, Instagram, TikTok)."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "kokoro>=0.9.4",
+    "pip",
+    "scipy>=1.11",
+    "torch>=2.4,<2.12",
+    "anthropic>=1.0",
+    "requests>=2.31",
+    "google-api-python-client>=2.130",
+    "google-auth-oauthlib>=1.2",
+]
+
+[project.scripts]
+funmathics = "funmathics.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["funmathics"]

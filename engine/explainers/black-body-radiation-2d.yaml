@@ -1,0 +1,19 @@
+id: black-body-radiation-2d
+title: Why do hot things glow?
+description: Black body radiation. Everything glows with light that depends only on its temperature; hotter objects glow brighter and shift from red to white to blue, which is how we read a star's temperature from its colour.
+tags: [physics, black body radiation, temperature, light, stars, thermal radiation, science shorts]
+voice: pocket:eve
+music: {style: ambient, bpm: 60, seed: 42}
+beats:
+  - say: Why does hot metal glow red, then orange, then white?
+  - say: Everything is made of atoms that jiggle. The hotter it is, the faster they jiggle.
+  - say: Jiggling charges give off light. So everything glows, even you.
+  - say: At body temperature, that glow is infrared. Invisible to your eyes.
+  - say: Heat metal to a thousand degrees, and the glow reaches red.
+    sfx: [{name: whoosh, at: "@red"}]
+  - say: Hotter still, the peak of the glow slides to shorter waves. Orange, then yellow, then white.
+  - say: Physicists call this black body radiation. Its color depends only on temperature.
+  - say: That's how we take a star's temperature from across the galaxy.
+  - say: Red stars are cool, about three thousand degrees. Blue stars blaze past ten thousand.
+    sfx: [{name: sparkle, at: "@blue"}]
+  - say: Color is a thermometer. Follow for more.

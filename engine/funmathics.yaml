@@ -1,0 +1,37 @@
+# Pipeline settings. No secrets here: platform credentials (if you ever connect uploads) live in ~/.config/funmathics/.
+brand: My Science Channel   # shown on every 2D cover badge (upper-cased). Change this to your channel's name.
+
+auto:
+  write_ahead: 5
+  render_ahead: 3
+  themes: []
+  schedule: ["09:00", "17:00"]
+
+publish:                  # uploading is optional and off until you connect an account (see the upload code)
+  platforms: [youtube]
+  per_run: 1
+  require_approval: true
+  max_attempts: 3
+  youtube:
+    privacy: private
+    category_id: "27"
+    channel: ""           # uploads are refused unless the signed-in channel has exactly this title
+    follow_line: "Follow for a new science question every day!"
+    thumbnail: true
+    manage_videos: false
+  instagram: {account: "", api_version: v23.0, share_to_feed: true, cover_ms: 1500, video_url_base: ""}
+  tiktok: {account: "", mode: inbox, privacy: auto, is_aigc: true, cover_ms: 1500}
+
+notify:
+  whatsapp:
+    enabled: false        # true sends each finished video to WhatsApp through the `wacli` tool
+    to: me
+    on_render: false
+    on_publish: false
+
+captions:
+  follow_line: "Follow for a new science question every day!"
+  hashtags:
+    kids: ["#math", "#mathforkids", "#learning", "#education"]
+    teens: ["#math", "#maths", "#learnontiktok", "#studytok"]
+    explainer: ["#science", "#physics", "#space", "#sciencefacts", "#learnsomething"]

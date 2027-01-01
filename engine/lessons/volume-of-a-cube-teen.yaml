@@ -1,0 +1,109 @@
+# Teen / adult version of volume-of-a-cube: same visual story, a calmer grown-up script with one idea
+# per beat, rendered in the "space" theme by default.
+id: volume-of-a-cube-teen
+audience: teens
+theme: space
+title: How do you calculate the volume of a cube?
+description: >
+  What volume really means, how unit cubes measure it, and why the volume of a cube is "side cubed".
+tags: [math, volume, cube, geometry, exponents, learn on shorts]
+music: {seed: 5}
+pacing: {gap: 0.6}             # room to think between ideas
+
+scene:
+  grid: [3, 3, 3]
+
+beats:
+  - say: How do you calculate the volume of a cube?
+    show:
+      - hud: {text: "How do you calculate the *volume* of a *cube*?", style: question}
+      - glass_box: {opacity: 1.0}
+      - camera: {preset: swoop}
+
+  - say: First, what does volume actually mean?
+    caption: "What is *volume*?"
+    show:
+      - camera: {preset: wide}
+
+  - say: It's how much space something takes up.
+    caption: "Volume = *space inside*"
+    show:
+      - glass_box: {opacity: 0.2, at: "@space"}
+
+  - say: To measure it, we fill that space with unit cubes.
+    caption: "Fill it with *unit cubes*"
+    show:
+      - blocks: {x: [0, 1], y: [0, 1], z: [0, 1], at: "@unit"}
+      - camera: {preset: close}
+
+  - say: Each one is one unit long, one wide, and one tall.
+    caption: "1 × 1 × 1 = *1 unit³*"
+
+  - say: So the volume is simply how many unit cubes fit inside.
+    caption: "Volume = *how many fit*"
+    show:
+      - camera: {preset: wide}
+
+  - say: Let's count. The length is three units.
+    caption: "Length = *3*"
+    show:
+      - blocks: {x: [1, 3], y: [0, 1], z: [0, 1], at: "@length", dur: 0.8}
+      - edge: {axis: x, label: "3", at: "@three"}
+
+  - say: The width is also three.
+    caption: "Width = *3*"
+    show:
+      - blocks: {x: [0, 3], y: [1, 3], z: [0, 1], at: "@width", dur: 1.0}
+      - edge: {axis: y, label: "3", at: "@three"}
+
+  - say: That makes one flat layer. Three times three is nine.
+    caption: "3 × 3 = *9* in one layer"
+    show:
+      - flash: {z: 0, at: "@nine"}
+
+  - say: The height is three units, so we stack three layers.
+    caption: "Height = *3*"
+    show:
+      - edge: {axis: z, label: "3", at: "@height"}
+      - blocks: {x: [0, 3], y: [0, 3], z: [1, 3], at: "@stack", dur: 1.4}
+      - camera: {preset: high}
+
+  - say: Three layers of nine is twenty seven.
+    show:
+      - hud: {text: "9 × 3 = *27*", style: equation, at: "@twenty"}
+      - sfx: {name: chime, at: "@twenty"}
+      - camera: {preset: wide}
+
+  - say: So volume is length, times width, times height.
+    show:
+      - hud: {text: "V = *l* × *w* × *h*", style: equation, at: "@length"}
+
+  - say: But in a cube, every side has the same length.
+    caption: "Cube: *all sides equal*"
+    show:
+      - clear: {what: [edges]}
+      - edge: {axis: x, label: "s", at: "@every"}
+      - edge: {axis: y, label: "s", at: "@every+0.3"}
+      - edge: {axis: z, label: "s", at: "@every+0.6"}
+      - camera: {preset: orbit}
+
+  - say: So it's side, times side, times side.
+    show:
+      - hud: {text: "V = s × s × s", style: equation, at: "@side"}
+
+  - say: Or simply, ess cubed. That's where the word cubed comes from.
+    pause: 0.3
+    show:
+      - hud: {text: "V = *s³*", style: equation, at: "@cubed"}
+      - sfx: {name: chime, at: "@cubed"}
+
+  - say: For our cube, three cubed is twenty seven cubic units.
+    pause: 0.5
+    show:
+      - hud: {text: "3³ = *27* units³", style: equation, at: "@three"}
+
+  - say: Follow for more math that actually makes sense.
+    pause: 1.4
+    show:
+      - clear: {what: [hud, edges]}
+      - follow_me: {text: "FOLLOW FOR MORE", sub: "math that actually makes sense"}
